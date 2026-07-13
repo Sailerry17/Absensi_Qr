@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Hasil Absensi</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <div class="card">
+
+
+        {% if status == "berhasil" %}
+
+
+        <div class="check">
+
+            ✓
+
+        </div>
+
+
+        <h1>
+
+            ABSENSI BERHASIL
+
+        </h1>
+
+
+        <p class="success">
+
+            Data berhasil masuk ke Spreadsheet
+
+        </p>
+
+
+        {% else %}
+
+
+        <div class="warning">
+
+            !
+
+        </div>
+
+
+        <h1>
+
+            SUDAH ABSEN
+
+        </h1>
+
+
+        <p class="subtitle">
+
+            Kamu sudah melakukan absensi hari ini
+
+        </p>
+
+
+        {% endif %}
+
+
+        <div class="data">
+
+
+            <div>
+
+                <span>Nama</span>
+
+                <b>{{ nama }}</b>
+
+            </div>
+
+
+            <div>
+
+                <span>Tanggal</span>
+
+                <b>{{ tanggal }}</b>
+
+            </div>
+
+
+            <div>
+
+                <span>Jam</span>
+
+                <b>{{ jam }}</b>
+
+            </div>
+
+
+            <div>
+
+                <span>Status</span>
+
+                <b class="status">
+
+                    HADIR
+
+                </b>
+
+            </div>
+
+
+        </div>
+
+
+        <a href="/"
+           class="kembali">
+
+            KEMBALI
+
+        </a>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

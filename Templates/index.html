@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Absensi Anggota</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <div class="card">
+
+
+        <div class="logo">
+
+            A
+
+        </div>
+
+
+        <h1>
+
+            ABSENSI ANGGOTA
+
+        </h1>
+
+
+        <p class="subtitle">
+
+            Silakan pilih nama kamu
+
+        </p>
+
+
+        <form action="/absen"
+              method="POST">
+
+
+            <label>
+
+                Nama Anggota
+
+            </label>
+
+
+            <select name="nama"
+                    required>
+
+
+                <option value="">
+
+                    -- Pilih Nama --
+
+                </option>
+
+
+                {% for nama in anggota %}
+
+
+                <option value="{{ nama }}">
+
+                    {{ nama }}
+
+                </option>
+
+
+                {% endfor %}
+
+
+            </select>
+
+
+            <button type="submit">
+
+                ABSEN SEKARANG
+
+            </button>
+
+
+        </form>
+
+
+        <div class="info">
+
+            📱 Scan QR Code untuk membuka halaman absensi
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>
